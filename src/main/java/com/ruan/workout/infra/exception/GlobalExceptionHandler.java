@@ -16,4 +16,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> tratarErroValidacaoExercicio(ValidationExercicioException e) {
         return ResponseEntity.badRequest().body(e.getMessage());
     }
+
+    @ExceptionHandler(ValidationUsuarioException.class)
+    public ResponseEntity<String> tratarErroValidacaoUsuario(ValidationUsuarioException e) {
+        return ResponseEntity.badRequest().body(e.getMessage());
+    }
 }
