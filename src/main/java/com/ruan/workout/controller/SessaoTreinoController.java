@@ -8,6 +8,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/treinos")
 @AllArgsConstructor
@@ -20,16 +22,27 @@ public class SessaoTreinoController {
         return ResponseEntity.ok(response);
     }
 
-    @PutMapping("/finalizar/{idSessao}")
-    public ResponseEntity<SessaoTreinoResponseDTO> finalizarSessaoTreino(@PathVariable Long idSessao) {
-        var response = treinoService.finalizarSessaoTreino(idSessao);
-        return ResponseEntity.ok(response);
-    }
-
     @PostMapping("/salvar-serie")
     public ResponseEntity<SerieTreinoResponseDTO> salvarSerie(@RequestBody SerieTreinoRequestDTO dto){
         var response = treinoService.salvaSerie(dto);
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/historico/{idUsuario}")
+    public ResponseEntity<List<SessaoTreinoResponseDTO>> historicoSessao(@PathVariable Long idUsuario) {
+        var response = treinoService.historicoSessoes(idUsuario);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/historico/{idUsuario}/exercicio/{idExercicio}")
+    public ResponseEntity<List<SerieTreinoResponseDTO>> historicoExercicio(@PathVariable Long idUsuario, @PathVariable Long  idExercicio) {
+        var response = treinoService.historicoSeries(idUsuario, idExercicio);
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/finalizar/{idSessao}")
+    public ResponseEntity<SessaoTreinoResponseDTO> finalizarSessaoTreino(@PathVariable Long idSessao) {
+        var response = treinoService.finalizarSessaoTreino(idSessao);
+        return ResponseEntity.ok(response);
+    }
 }

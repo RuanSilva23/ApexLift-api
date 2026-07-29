@@ -17,8 +17,8 @@ import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -62,6 +62,29 @@ public class SessaoTreinoService {
                 salva.getRepeticoes(),
                 salva.getDataHoraExecucao()
         );
+    }
+
+    public List<SessaoTreinoResponseDTO> historicoSessoes(Long idUsuario) {
+        usuarioExiste(idUsuario);
+
+        return treinoRepository.findByUsuarioIdOrderByDataHoraInicioDesc(idUsuario).stream().map(s -> new SessaoTreinoResponseDTO(s.getId(),
+                s.getUsuario().getId(),
+                s.getDataHoraInicio(),
+                s.getDataHoraFim())).toList();
+    }
+
+    public List<SerieTreinoResponseDTO> historicoSeries(Long idUsuario, Long idExercicio) {
+        usuarioExiste(idUsuario);
+        exercicioExiste(idExercicio);
+
+        return serieTreinoRepository.findBySessaoTreinoUsuarioIdAndExercicioIdOrderByDataHoraExecucaoDesc(idUsuario, idExercicio).stream().map(e ->
+                new SerieTreinoResponseDTO(e.getId(),
+                        e.getSessaoTreino().getId(),
+                        e.getExercicio().getId(),
+                        e.getExercicio().getNome(),
+                        e.getCarga(),
+                        e.getRepeticoes(),
+                        e.getDataHoraExecucao())).toList();
     }
 
     public SessaoTreinoResponseDTO finalizarSessaoTreino(Long idSessao) {
