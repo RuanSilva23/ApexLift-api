@@ -1,4 +1,9 @@
 package com.ruan.workout.domain.sessao.dto;
 
-public record TreinoDTO() {
+import java.math.BigDecimal;
+
+public record TreinoDTO(Long idSessao,
+                        Long idExercicio,
+                        BigDecimal carga,
+                        int repeticoes) {
 }
