@@ -4,6 +4,7 @@ import com.ruan.workout.domain.exercicio.Exercicio;
 import com.ruan.workout.domain.exercicio.ExercicioRepository;
 import com.ruan.workout.domain.exercicio.dto.ExercicioDTO;
 import com.ruan.workout.domain.exercicio.dto.ExercicioResponseDTO;
+import com.ruan.workout.domain.exercicio.enums.GrupoMuscular;
 import com.ruan.workout.domain.usuario.UsuarioRepository;
 import com.ruan.workout.infra.exception.ValidationExercicioException;
 import com.ruan.workout.infra.exception.ValidationUsuarioException;
@@ -67,8 +68,14 @@ public class ExercicioService {
                 )).toList();
     }
 
+    public List<ExercicioResponseDTO> listarGrupoMuscular(GrupoMuscular grupoMuscular) {
+        List<Exercicio> exerciciosPorGM = exercicioRepository.findByGrupoMuscular(grupoMuscular);
+
+        return exerciciosPorGM.stream().map(e -> new ExercicioResponseDTO(e.getId(), e.getNome(), e.getGrupoMuscular(), e.getTipoExercicio())).toList();
+    }
+
     public void upgrade(Long idExercicio, ExercicioDTO dto) {
-        Exercicio exercicio = exercicioRepository.findById(idExercicio).orElseThrow(() -> new ValidationExercicioException("Exercicio não encontrado"));
+        Exercicio exercicio = exercicioExisti(idExercicio);
 
         exercicio.setNome(dto.nome());
         exercicio.setTipoExercicio(dto.tipoExercicio());
@@ -78,8 +85,13 @@ public class ExercicioService {
     }
 
     public void delete(Long idExercicio) {
-        Exercicio exercicio = exercicioRepository.findById(idExercicio).orElseThrow(() -> new ValidationUsuarioException("Exercicio não encontrado"));
+        Exercicio exercicio = exercicioExisti(idExercicio);
 
         exercicioRepository.delete(exercicio);
     }
+
+    public Exercicio exercicioExisti(Long idExercicio) {
+        return exercicioRepository.findById(idExercicio).orElseThrow(() -> new ValidationExercicioException("Exercicio não encontrado"));
+    }
+
 }

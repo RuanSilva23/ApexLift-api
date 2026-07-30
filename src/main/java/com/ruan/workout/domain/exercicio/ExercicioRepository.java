@@ -1,5 +1,6 @@
 package com.ruan.workout.domain.exercicio;
 
+import com.ruan.workout.domain.exercicio.enums.GrupoMuscular;
 import com.ruan.workout.domain.usuario.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -14,4 +15,6 @@ public interface ExercicioRepository extends JpaRepository<Exercicio, Long> {
     boolean existsByNomeOrUsuarioId(String nome, Long idUsuario);
 
     List<Exercicio> findByUsuarioIsNullOrUsuarioId(Long idUsuario);
+
+    List<Exercicio> findByGrupoMuscular(GrupoMuscular grupoMuscular);
 }

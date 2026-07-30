@@ -2,6 +2,7 @@ package com.ruan.workout.controller;
 
 import com.ruan.workout.domain.exercicio.dto.ExercicioDTO;
 import com.ruan.workout.domain.exercicio.dto.ExercicioResponseDTO;
+import com.ruan.workout.domain.exercicio.enums.GrupoMuscular;
 import com.ruan.workout.domain.exercicio.service.ExercicioService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -21,9 +22,9 @@ public class ExercicioController {
         return ResponseEntity.ok("Exercicio cadastrado com sucesso!");
     }
 
-    @PostMapping("/cadastrar/{id}/")
-    public ResponseEntity<String> cadastrarExercicioPersonalizado(@PathVariable Long id, @RequestBody ExercicioDTO dto) {
-       exercicioService.cadastrarExercicioPersonalizado(id , dto);
+    @PostMapping("/cadastrar/{idUsuario}/")
+    public ResponseEntity<String> cadastrarExercicioPersonalizado(@PathVariable Long idUsuario, @RequestBody ExercicioDTO dto) {
+       exercicioService.cadastrarExercicioPersonalizado(idUsuario , dto);
        return ResponseEntity.ok("Exercicio cadastrado com sucesso!");
     }
 
@@ -31,6 +32,12 @@ public class ExercicioController {
     public ResponseEntity<List<ExercicioResponseDTO>> listarExercicios(@RequestParam Long idUsuario) {
         var lista = exercicioService.listar(idUsuario);
         return ResponseEntity.ok(lista);
+    }
+
+    @GetMapping("/listar/{grupoMuscular}")
+    public ResponseEntity<List<ExercicioResponseDTO>> listarExercicioPorGrupoMuscular(@PathVariable GrupoMuscular grupoMuscular) {
+        var listaGrupoMuscular = exercicioService.listarGrupoMuscular(grupoMuscular);
+        return ResponseEntity.ok(listaGrupoMuscular);
     }
 
     @PutMapping("/upgrade/{id}")
