@@ -10,6 +10,6 @@ public record CriarFichaRequestDTO(
         @NotNull Long idUsuario,
         @NotBlank String nome,
         String descricao,
-        @NotEmpty List<ItemFichaRequestDTO> itemFicha
+         List<ItemFichaRequestDTO> itemFicha
 ) {
 }

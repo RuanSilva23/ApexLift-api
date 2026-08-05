@@ -24,25 +24,32 @@ public class SecurityFilter extends OncePerRequestFilter {
         String tokenJWT = recuperarToken(request);
 
         if (tokenJWT != null) {
-            String username = tokenService.getSubject(tokenJWT);
+            try {
+                // 1. Tenta extrair o usuário do token
+                String username = tokenService.getSubject(tokenJWT);
 
-            var usuario = usuarioRepository.findByUsuario(username).orElse(null);
+                var usuario = usuarioRepository.findByUsuario(username).orElse(null);
 
-            if (usuario != null) {
-                var autentication = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
-
-                SecurityContextHolder.getContext().setAuthentication(autentication);
+                if (usuario != null) {
+                    var autentication = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
+                    SecurityContextHolder.getContext().setAuthentication(autentication);
+                }
+            } catch (Exception e) {
+                // 2. Se o token for inválido/expirado, limpa a autenticação
+                // e deixa o Spring Security decidir o acesso com base nos requestMatchers
+                SecurityContextHolder.clearContext();
             }
         }
 
+        // 3. Continua o fluxo dos filtros do Spring Security
         filterChain.doFilter(request, response);
     }
 
     private String recuperarToken(HttpServletRequest request) {
         String authorizationHeader = request.getHeader("Authorization");
 
-        if (authorizationHeader!= null && authorizationHeader.startsWith("Bearer ")) {
-            return authorizationHeader.replace("Bearer ", "");
+        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+            return authorizationHeader.replace("Bearer ", "").trim();
         }
 
         return null;

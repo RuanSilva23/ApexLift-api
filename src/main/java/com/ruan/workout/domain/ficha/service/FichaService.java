@@ -5,10 +5,7 @@ import com.ruan.workout.domain.exercicio.ExercicioRepository;
 import com.ruan.workout.domain.ficha.FichaExercicio;
 import com.ruan.workout.domain.ficha.Rotina;
 import com.ruan.workout.domain.ficha.RotinaRepository;
-import com.ruan.workout.domain.ficha.dto.CriarFichaRequestDTO;
-import com.ruan.workout.domain.ficha.dto.FichaResponseDTO;
-import com.ruan.workout.domain.ficha.dto.ItemFichaRequestDTO;
-import com.ruan.workout.domain.ficha.dto.RotinaResponseDTO;
+import com.ruan.workout.domain.ficha.dto.*;
 import com.ruan.workout.domain.usuario.Usuario;
 import com.ruan.workout.domain.usuario.UsuarioRepository;
 import com.ruan.workout.infra.exception.ValidationExercicioException;
@@ -52,6 +49,38 @@ public class FichaService {
     public RotinaResponseDTO buscarPorId(Long idRotina) {
         Rotina rotina = rotinaExiste(idRotina);
         return converterRotinaResponseDTO(rotina);
+    }
+
+    @Transactional
+    public RotinaResponseDTO editarRotina(Long idRotina, NovaFichaRequestDTO dto) {
+        Rotina rotina = rotinaExiste(idRotina);
+
+        rotina.setNome(dto.nome());
+        rotina.setDescricao(dto.descricao());
+
+        rotina.getExercicios().clear();
+        dto.itemFicha().forEach(itemDto -> {
+            Exercicio exercicio = exercicioExiste(itemDto.idExercicio());
+            FichaExercicio novoItem = new FichaExercicio();
+            novoItem.setRotina(rotina);
+            novoItem.setExercicio(exercicio);
+            novoItem.setOrdem(itemDto.ordem());
+            novoItem.setSeriesAlvo(itemDto.seriesAlvo());
+            novoItem.setRepeticoesAlvo(itemDto.repeticoesAlvo());
+            novoItem.setCargaAlvo(itemDto.cargaAlvo());
+            novoItem.setDescansoSeg(itemDto.descanso());
+            rotina.getExercicios().add(novoItem);
+
+        });
+
+        Rotina salva = rotinaRepository.save(rotina);
+        return converterRotinaResponseDTO(salva);
+    }
+
+    @Transactional
+    public void deletarFicha(Long idRotina) {
+        Rotina rotina = rotinaExiste(idRotina);
+        rotinaRepository.delete(rotina);
     }
 
     // Métodos para validação de entidades

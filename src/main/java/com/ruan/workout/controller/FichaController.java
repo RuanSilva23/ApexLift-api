@@ -1,6 +1,7 @@
 package com.ruan.workout.controller;
 
 import com.ruan.workout.domain.ficha.dto.CriarFichaRequestDTO;
+import com.ruan.workout.domain.ficha.dto.NovaFichaRequestDTO;
 import com.ruan.workout.domain.ficha.dto.RotinaResponseDTO;
 import com.ruan.workout.domain.ficha.service.FichaService;
 import jakarta.validation.Valid;
@@ -33,5 +34,17 @@ public class FichaController {
     public ResponseEntity<RotinaResponseDTO> rotinaTreino(@PathVariable Long idRotina) {
         var ficha = fichaService.buscarPorId(idRotina);
         return ResponseEntity.ok(ficha);
+    }
+
+    @PutMapping("/{idRotina}")
+    public ResponseEntity<RotinaResponseDTO> editarRotina(@PathVariable Long idRotina, @RequestBody NovaFichaRequestDTO dto) {
+        RotinaResponseDTO rotinaAtualizada = fichaService.editarRotina(idRotina, dto);
+        return ResponseEntity.ok(rotinaAtualizada);
+    }
+
+    @DeleteMapping("/{idRotina}")
+    public ResponseEntity<Void> deletarFicha(@PathVariable Long idRotina) {
+        fichaService.deletarFicha(idRotina);
+        return ResponseEntity.noContent().build();
     }
 }

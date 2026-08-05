@@ -37,16 +37,20 @@ public class SecurityConfig {
                 .csrf(crfs -> crfs.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(req -> {
+                    req.requestMatchers("/error").permitAll();
+
                     req.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll();
                     req.requestMatchers(HttpMethod.POST, "/usuarios/cadastrar").permitAll();
-//                    req.requestMatchers("/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
-
-                    req.requestMatchers("/treinos/**").permitAll();
-                    req.requestMatchers(HttpMethod.POST, "/treinos/**").permitAll();
                     req.requestMatchers("/api/auth/**").permitAll();
-                    req.requestMatchers("/exercicios/**").permitAll();
-//                    req.requestMatchers(HttpMethod.POST, "/api/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
 
+                    // Exercícios e Treinos Executados
+                    req.requestMatchers("/exercicios/**", "/api/exercicios/**").permitAll();
+                    req.requestMatchers("/treinos/**", "/api/treinos/**").permitAll();
+
+                    // 👈 CORREÇÃO: Mapeia explicitamente /api/fichas E /api/fichas/**
+                    req.requestMatchers("/api/fichas", "/api/fichas/**").permitAll();
+
+                    // Módulos restritos
                     req.requestMatchers("/api/financeiro/**").hasAnyRole("ADMIN", "DEV");
 
                     req.anyRequest().authenticated();

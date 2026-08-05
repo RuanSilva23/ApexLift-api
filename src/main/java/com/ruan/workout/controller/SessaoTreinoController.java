@@ -17,8 +17,8 @@ public class SessaoTreinoController {
     private SessaoTreinoService treinoService;
 
     @PostMapping("/iniciar/{idUsuario}")
-    public ResponseEntity<SessaoTreinoResponseDTO> iniciarSessaoTreino(@PathVariable Long idUsuario) {
-        var response = treinoService.iniciarSessaoTreino(idUsuario);
+    public ResponseEntity<SessaoTreinoResponseDTO> iniciarSessaoTreino(@PathVariable Long idUsuario, @RequestParam(required = false) Long idRotina) {
+        var response = treinoService.iniciarSessaoTreino(idUsuario, idRotina);
         return ResponseEntity.ok(response);
     }
 
@@ -44,5 +44,11 @@ public class SessaoTreinoController {
     public ResponseEntity<SessaoTreinoResponseDTO> finalizarSessaoTreino(@PathVariable Long idSessao) {
         var response = treinoService.finalizarSessaoTreino(idSessao);
         return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{idSessao}")
+    public ResponseEntity<Void> deletarSessao(@PathVariable Long idSessao) {
+        treinoService.deletarSessao(idSessao);
+        return ResponseEntity.noContent().build();
     }
 }
