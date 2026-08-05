@@ -17,7 +17,7 @@ public class ExercicioController {
     private final ExercicioService exercicioService;
 
     @PostMapping("/cadastrar/")
-    public ResponseEntity<String> cadastrarExercicio(ExercicioDTO dto) {
+    public ResponseEntity<String> cadastrarExercicio(@RequestBody ExercicioDTO dto) {
         exercicioService.cadastrarExercicio(dto);
         return ResponseEntity.ok("Exercicio cadastrado com sucesso!");
     }

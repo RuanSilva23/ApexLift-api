@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler({ValidationPesoException.class, ValidationExercicioException.class, ValidationUsuarioException.class})
+    @ExceptionHandler({ValidationPesoException.class, ValidationExercicioException.class, ValidationUsuarioException.class, ValidationRotinaException.class})
     public ResponseEntity<ErroRespostaDTO> tratarErroValidacao(RuntimeException e) {
         ErroRespostaDTO erro = new ErroRespostaDTO(HttpStatus.BAD_REQUEST.value(),
                 "Regra de Negócio Violada", e.getMessage());

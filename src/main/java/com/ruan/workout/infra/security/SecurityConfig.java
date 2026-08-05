@@ -39,9 +39,13 @@ public class SecurityConfig {
                 .authorizeHttpRequests(req -> {
                     req.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll();
                     req.requestMatchers(HttpMethod.POST, "/usuarios/cadastrar").permitAll();
-                    req.requestMatchers("/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
+//                    req.requestMatchers("/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
 
-                    req.requestMatchers(HttpMethod.POST, "/api/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
+                    req.requestMatchers("/treinos/**").permitAll();
+                    req.requestMatchers(HttpMethod.POST, "/treinos/**").permitAll();
+                    req.requestMatchers("/api/auth/**").permitAll();
+                    req.requestMatchers("/exercicios/**").permitAll();
+//                    req.requestMatchers(HttpMethod.POST, "/api/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
 
                     req.requestMatchers("/api/financeiro/**").hasAnyRole("ADMIN", "DEV");
 
