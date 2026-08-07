@@ -39,6 +39,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(req -> {
                     req.requestMatchers("/error").permitAll();
 
+                    req.requestMatchers("/api/**").permitAll();
+
                     req.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll();
                     req.requestMatchers(HttpMethod.POST, "/usuarios/cadastrar").permitAll();
                     req.requestMatchers("/api/auth/**").permitAll();

@@ -2,7 +2,7 @@ package com.ruan.workout.domain.historico.service;
 
 import com.ruan.workout.domain.historico.HistoricoPesoCorporal;
 import com.ruan.workout.domain.historico.HistoricoPesoCorporalRepository;
-import com.ruan.workout.domain.historico.dto.PesoDTO;
+import com.ruan.workout.domain.historico.dto.PesoRequestDTO;
 import com.ruan.workout.domain.historico.dto.PesoResponseDTO;
 import com.ruan.workout.domain.usuario.Usuario;
 import com.ruan.workout.domain.usuario.UsuarioRepository;
@@ -11,6 +11,7 @@ import com.ruan.workout.infra.exception.ValidationUsuarioException;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -27,16 +28,23 @@ public class HistoricoPesoService {
         return usuarioRepository.findById(idUsuario).orElseThrow(() -> new ValidationUsuarioException("Usuario não encontrado ou não cadastrado no sistema!"));
     }
 
-    public void cadastrarPeso(PesoDTO dto, Long idUsuario) {
+    @Transactional
+    public void cadastrarPeso(PesoRequestDTO dto, Long idUsuario) {
         Usuario usuario = usuarioExiste(idUsuario);
 
         if (dto.peso() == null || dto.peso().compareTo(BigDecimal.ZERO) <= 0 ) {
             throw new ValidationPesoException("Peso Invalido! Tente novamente! ");
         }
 
-        historicoPeso.save(new HistoricoPesoCorporal(dto.peso(), usuario));
+        HistoricoPesoCorporal historicoPesoC = new HistoricoPesoCorporal();
+        historicoPesoC.setUsuario(usuario);
+        historicoPesoC.setPesoCorporal(dto.peso());
+        historicoPesoC.setDataRegistro(dto.dataRegistro());
+        historicoPeso.save(historicoPesoC);
+
     }
 
+    @Transactional
     public void alterarPeso(Long idHistoricoPeso, Long idUsuario, BigDecimal novoPeso) {
         // Valida se o usuario existe
         Usuario usuario = usuarioExiste(idUsuario);
@@ -59,14 +67,16 @@ public class HistoricoPesoService {
         historicoPeso.save(historico);
     }
 
+    @Transactional(readOnly = true)
     public PesoResponseDTO mostraUltimoPeso(Long idUsuario) {
         Usuario usuario = usuarioExiste(idUsuario);
 
-        var historico =  historicoPeso.findFirstByUsuarioIdOrderByDataRegistroAsc(idUsuario).orElseThrow(() -> new ValidationPesoException("Nenhum registro de Pesagem Encontrada!"));
+        var historico =  historicoPeso.findFirstByUsuarioIdOrderByDataRegistroDesc(idUsuario).orElseThrow(() -> new ValidationPesoException("Nenhum registro de Pesagem Encontrada!"));
 
         return new PesoResponseDTO(historico.getId(), historico.getPesoCorporal(), historico.getDataRegistro());
     }
 
+    @Transactional(readOnly = true)
     public List<PesoResponseDTO> historicoPorUsuario(Long idUsuario) {
         Usuario usuario = usuarioExiste(idUsuario);
         List<HistoricoPesoCorporal> listaPeso =  historicoPeso.findByUsuarioIdOrderByDataRegistroAsc(idUsuario);

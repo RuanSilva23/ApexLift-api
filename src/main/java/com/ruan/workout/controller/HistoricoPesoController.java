@@ -1,7 +1,6 @@
 package com.ruan.workout.controller;
 
-import com.ruan.workout.domain.historico.HistoricoPesoCorporal;
-import com.ruan.workout.domain.historico.dto.PesoDTO;
+import com.ruan.workout.domain.historico.dto.PesoRequestDTO;
 import com.ruan.workout.domain.historico.dto.PesoResponseDTO;
 import com.ruan.workout.domain.historico.service.HistoricoPesoService;
 import lombok.AllArgsConstructor;
@@ -10,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @AllArgsConstructor
@@ -19,9 +19,9 @@ public class HistoricoPesoController {
 
 
     @PostMapping("/cadastro/{id}")
-    public ResponseEntity<String> cadastroPeso(@RequestBody PesoDTO dto, @PathVariable Long id) {
+    public ResponseEntity<Map<String, String>> cadastroPeso(@RequestBody PesoRequestDTO dto, @PathVariable Long id) {
         historicoPesoService.cadastrarPeso(dto, id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("mensagem", "Peso cadastrado com sucesso!"));
     }
 
     @PutMapping("/atualizapeso/{idHistorico}/usuario/{idUsuario}")
