@@ -37,20 +37,8 @@ public class SecurityConfig {
                 .csrf(crfs -> crfs.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(req -> {
-                    req.requestMatchers("/error").permitAll();
-
-                    req.requestMatchers("/api/**").permitAll();
-
-                    req.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll();
-                    req.requestMatchers(HttpMethod.POST, "/usuarios/cadastrar").permitAll();
                     req.requestMatchers("/api/auth/**").permitAll();
-
-                    // Exercícios e Treinos Executados
-                    req.requestMatchers("/exercicios/**", "/api/exercicios/**").permitAll();
-                    req.requestMatchers("/treinos/**", "/api/treinos/**").permitAll();
-
-                    // 👈 CORREÇÃO: Mapeia explicitamente /api/fichas E /api/fichas/**
-                    req.requestMatchers("/api/fichas", "/api/fichas/**").permitAll();
+                    req.requestMatchers("/api/usuario/cadastrar").permitAll();
 
                     // Módulos restritos
                     req.requestMatchers("/api/financeiro/**").hasAnyRole("ADMIN", "DEV");

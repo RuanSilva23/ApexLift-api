@@ -25,10 +25,10 @@ public class SecurityFilter extends OncePerRequestFilter {
 
         if (tokenJWT != null) {
             try {
-                // 1. Tenta extrair o usuário do token
-                String username = tokenService.getSubject(tokenJWT);
 
-                var usuario = usuarioRepository.findByUsuario(username).orElse(null);
+                String subject = tokenService.getSubject(tokenJWT);
+
+                var usuario = usuarioRepository.findByUsuario(subject).orElseGet(() -> usuarioRepository.findByEmail(subject).orElse(null));
 
                 if (usuario != null) {
                     var autentication = new UsernamePasswordAuthenticationToken(usuario, null, usuario.getAuthorities());
