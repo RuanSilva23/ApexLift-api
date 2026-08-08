@@ -41,7 +41,7 @@ public class FichaService {
     @Transactional(readOnly = true)
     public List<RotinaResponseDTO> listarPorUsuario(Long idUsuario) {
         Usuario usuario = usuarioExiste(idUsuario);
-        List<Rotina> rotinas = rotinaRepository.findAllByUsuario(usuario);
+        List<Rotina> rotinas = rotinaRepository.findAllByUsuarioAndAtivoTrue(usuario);
         return rotinas.stream().map(this::converterRotinaResponseDTO).toList();
     }
 
@@ -80,7 +80,8 @@ public class FichaService {
     @Transactional
     public void deletarFicha(Long idRotina) {
         Rotina rotina = rotinaExiste(idRotina);
-        rotinaRepository.delete(rotina);
+        rotina.setAtivo(false);
+        rotinaRepository.save(rotina);
     }
 
     // Métodos para validação de entidades

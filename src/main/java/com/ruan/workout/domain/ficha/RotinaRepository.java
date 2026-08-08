@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface RotinaRepository extends JpaRepository<Rotina, Long> {
-    List<Rotina> findAllByUsuario(Usuario usuario);
+    List<Rotina> findAllByUsuarioAndAtivoTrue(Usuario usuario);
 
 }

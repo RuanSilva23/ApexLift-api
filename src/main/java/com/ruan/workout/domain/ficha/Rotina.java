@@ -22,4 +22,5 @@ public class Rotina {
     private List<FichaExercicio> exercicios = new ArrayList<>();
     private String nome;
     private String descricao;
+    private Boolean ativo = true;
 }
