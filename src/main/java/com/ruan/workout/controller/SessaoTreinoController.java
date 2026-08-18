@@ -1,5 +1,6 @@
 package com.ruan.workout.controller;
 
+import com.ruan.workout.domain.serietreino.dto.EditarSerieDTO;
 import com.ruan.workout.domain.serietreino.dto.SerieTreinoRequestDTO;
 import com.ruan.workout.domain.serietreino.dto.SerieTreinoResponseDTO;
 import com.ruan.workout.domain.sessao.dto.SessaoTreinoResponseDTO;
@@ -38,6 +39,12 @@ public class SessaoTreinoController {
     public ResponseEntity<List<SerieTreinoResponseDTO>> historicoExercicio(@PathVariable Long idUsuario, @PathVariable Long  idExercicio) {
         var response = treinoService.historicoSeries(idUsuario, idExercicio);
         return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/serie/{idSerie}")
+    public ResponseEntity<Void> editarSerie(@PathVariable Long idSerie, @RequestBody EditarSerieDTO dto) {
+        treinoService.editarSerie(idSerie, dto);
+        return ResponseEntity.ok().build();
     }
 
     @PutMapping("/finalizar/{idSessao}")

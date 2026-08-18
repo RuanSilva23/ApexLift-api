@@ -69,6 +69,8 @@ public class FichaService {
             novoItem.setRepeticoesAlvo(itemDto.repeticoesAlvo());
             novoItem.setCargaAlvo(itemDto.cargaAlvo());
             novoItem.setDescansoSeg(itemDto.descanso());
+            novoItem.setAquecimento(itemDto.aquecimento());
+            novoItem.setGrupoBiSet(itemDto.grupoBiSet());
             rotina.getExercicios().add(novoItem);
 
         });
@@ -108,6 +110,8 @@ public class FichaService {
         fichaExercicio.setRepeticoesAlvo(itemDto.repeticoesAlvo());
         fichaExercicio.setSeriesAlvo(itemDto.seriesAlvo());
         fichaExercicio.setDescansoSeg(itemDto.descanso());
+        fichaExercicio.setAquecimento(itemDto.aquecimento());
+        fichaExercicio.setGrupoBiSet(itemDto.grupoBiSet());
         return fichaExercicio;
     }
 
@@ -121,6 +125,8 @@ public class FichaService {
                 item.getRepeticoesAlvo(),
                 item.getCargaAlvo(),
                 item.getDescansoSeg(),
+                item.getAquecimento(),
+                item.getGrupoBiSet(),
                 item.getExercicio().getGrupoMuscular()
         );
     }

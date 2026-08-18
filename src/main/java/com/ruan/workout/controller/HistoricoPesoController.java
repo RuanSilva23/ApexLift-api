@@ -3,6 +3,9 @@ package com.ruan.workout.controller;
 import com.ruan.workout.domain.historico.dto.PesoRequestDTO;
 import com.ruan.workout.domain.historico.dto.PesoResponseDTO;
 import com.ruan.workout.domain.historico.service.HistoricoPesoService;
+import com.ruan.workout.domain.usuario.dto.PesoMetaRequestDTO;
+import com.ruan.workout.domain.usuario.service.UsuarioService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +19,7 @@ import java.util.Map;
 @RequestMapping ("/api/usuario/historicopeso")
 public class HistoricoPesoController {
     private HistoricoPesoService historicoPesoService;
+    private UsuarioService usuarioService;
 
 
     @PostMapping("/cadastro/{id}")
@@ -31,11 +35,23 @@ public class HistoricoPesoController {
 
     }
 
+    @PatchMapping("/pesometa/{idUsuario}")
+    public ResponseEntity<Void> atualizaPesoMeta(@RequestBody @Valid PesoMetaRequestDTO dto, @PathVariable Long idUsuario) {
+        usuarioService.atualizarPesoMeta(dto.pesoMeta(), idUsuario);
+        return ResponseEntity.ok().build();
+    }
+
     @GetMapping("/pesoatual/{idUsuario}")
     public ResponseEntity<PesoResponseDTO> ultimoPesoRegistrado(@PathVariable Long idUsuario) {
         var pesoAtual = historicoPesoService.mostraUltimoPeso(idUsuario);
         return ResponseEntity.ok(pesoAtual);
 
+    }
+
+    @GetMapping("/pesometa/{idUsuario}")
+    public ResponseEntity<Map<String, BigDecimal>> pesoMeta(@PathVariable Long idUsuario) {
+        BigDecimal meta = usuarioService.consultaPesoMeta(idUsuario);
+        return ResponseEntity.ok(Map.of("pesoMeta", meta != null ? meta : BigDecimal.ZERO));
     }
 
     @GetMapping("/historicopeso/{idUsuario}")

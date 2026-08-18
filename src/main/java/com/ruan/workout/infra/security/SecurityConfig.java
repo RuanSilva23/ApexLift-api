@@ -39,6 +39,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(req -> {
                     req.requestMatchers("/api/auth/**").permitAll();
                     req.requestMatchers("/api/usuario/cadastrar").permitAll();
+                    req.requestMatchers("/exercicios/**", "/api/fichas/**", "/api/usuario/historicopeso").authenticated();
 
                     // Módulos restritos
                     req.requestMatchers("/api/financeiro/**").hasAnyRole("ADMIN", "DEV");

@@ -7,6 +7,7 @@ import com.ruan.workout.domain.ficha.Rotina;
 import com.ruan.workout.domain.ficha.RotinaRepository;
 import com.ruan.workout.domain.serietreino.SerieTreino;
 import com.ruan.workout.domain.serietreino.SerieTreinoRepository;
+import com.ruan.workout.domain.serietreino.dto.EditarSerieDTO;
 import com.ruan.workout.domain.serietreino.dto.SerieTreinoRequestDTO;
 import com.ruan.workout.domain.serietreino.dto.SerieTreinoResponseDTO;
 import com.ruan.workout.domain.sessao.SessaoTreino;
@@ -66,6 +67,8 @@ public class SessaoTreinoService {
         Exercicio exercicio = exercicioExiste(dto.idExercicio());
 
         SerieTreino serieTreino = new SerieTreino(sessao, exercicio, dto.carga(), dto.repeticoes());
+        serieTreino.setAquecimento(dto.aquecimento() != null && dto.aquecimento());
+        serieTreino.setGrupoBiSet(dto.grupoBiSet());
 
         SerieTreino salva = serieTreinoRepository.save(serieTreino);
 
@@ -76,6 +79,8 @@ public class SessaoTreinoService {
                 salva.getExercicio().getNome(),
                 salva.getCarga(),
                 salva.getRepeticoes(),
+                salva.getAquecimento(),
+                salva.getGrupoBiSet(),
                 salva.getDataHoraExecucao()
         );
     }
@@ -99,7 +104,15 @@ public class SessaoTreinoService {
                         e.getExercicio().getNome(),
                         e.getCarga(),
                         e.getRepeticoes(),
+                        e.getAquecimento(),
+                        e.getGrupoBiSet(),
                         e.getDataHoraExecucao())).toList();
+    }
+
+    public void editarSerie(Long idSerie, EditarSerieDTO dto) {
+        SerieTreino serie = serieTreinoExiste(idSerie);
+        serie.setCarga(BigDecimal.valueOf(dto.carga()));
+        serie.setRepeticoes(dto.repeticoes());
     }
 
     @Transactional
@@ -140,6 +153,10 @@ public class SessaoTreinoService {
         return exercicioRepository.findById(idExercicio).orElseThrow(() -> new ValidationExercicioException("Exercicio não encontrado!"));
     }
 
+    private SerieTreino serieTreinoExiste(Long idSerieTreino) {
+        return serieTreinoRepository.findById(idSerieTreino).orElseThrow(() -> new ValidationExercicioException("Serie não encontrada!"));
+    }
+
     private SessaoTreinoResponseDTO converterParaDTO(SessaoTreino sessao) {
         String nomeRotina = (sessao.getRotina() != null) ? sessao.getRotina().getNome() : "Treino Livre";
 
@@ -151,6 +168,8 @@ public class SessaoTreinoService {
                         s.getExercicio().getNome(),
                         s.getCarga(),
                         s.getRepeticoes(),
+                        s.getAquecimento(),
+                        s.getGrupoBiSet(),
                         s.getDataHoraExecucao()))
                 .toList() : List.of();
 

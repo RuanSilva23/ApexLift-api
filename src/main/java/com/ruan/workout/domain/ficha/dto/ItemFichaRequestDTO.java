@@ -9,6 +9,8 @@ public record ItemFichaRequestDTO(
         @Min(1) Integer seriesAlvo,
         @Min(1) Integer repeticoesAlvo,
         Double cargaAlvo,
-        Integer descanso
+        Integer descanso,
+        Boolean aquecimento,
+        Integer grupoBiSet
 ) {
 }

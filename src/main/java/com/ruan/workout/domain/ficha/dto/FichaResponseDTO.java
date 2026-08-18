@@ -11,6 +11,8 @@ public record FichaResponseDTO(
         Integer repeticoesAlvo,
         Double cargaAlvo,
         Integer descanso,
+        Boolean aquecimento,
+        Integer grupoBiSet,
         GrupoMuscular grupoMuscular
 ) {
 }

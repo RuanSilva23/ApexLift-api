@@ -5,5 +5,7 @@ import java.math.BigDecimal;
 public record SerieTreinoRequestDTO(Long idSessao,
                                     Long idExercicio,
                                     BigDecimal carga,
-                                    int repeticoes) {
+                                    int repeticoes,
+                                    Boolean aquecimento,
+                                    Integer grupoBiSet) {
 }

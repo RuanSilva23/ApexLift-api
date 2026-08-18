@@ -84,5 +84,4 @@ public class HistoricoPesoService {
         return listaPeso.stream().map(p -> new PesoResponseDTO(p.getId(), p.getPesoCorporal(), p.getDataRegistro())).toList();
     }
 
-
 }
