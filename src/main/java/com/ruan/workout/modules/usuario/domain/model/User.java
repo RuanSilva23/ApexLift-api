@@ -2,7 +2,7 @@ package com.ruan.workout.modules.usuario.domain.model;
 
 import java.time.LocalDateTime;
 
-public class Usuario {
+public class User {
     private Long id;
     private String name;
     private String email;
@@ -11,7 +11,7 @@ public class Usuario {
     private String role;
     private LocalDateTime registrationDate;
 
-    public Usuario(Long id, String name, String email, String username, String passwordHash) {
+    public User(Long id, String name, String email, String username, String passwordHash) {
         if (id != null && id <= 0) {
             throw new IllegalArgumentException("O ID do usuário deve ser positivo");
         }
@@ -40,7 +40,7 @@ public class Usuario {
         this.registrationDate = LocalDateTime.now();
     }
 
-    public Usuario(String name, String email, String username, String password) {
+    public User(String name, String email, String username, String password) {
         this(null, name, email, username, password);
     }
 
