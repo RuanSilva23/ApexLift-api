@@ -14,5 +14,6 @@ public class TokenDTO{
     private Long id;
     private String usuario;
     private String name;
+    private String role;
 
 }

@@ -29,6 +29,8 @@ public class Usuario implements UserDetails {
 
     @Column(unique = true)
     private String email;
+    private String telefone;
+    private String dataNascimento;
     private Integer idade;
     @Column(precision = 5, scale = 2)
     private BigDecimal pesoMeta;
@@ -40,6 +42,7 @@ public class Usuario implements UserDetails {
     private LocalDateTime dataAtualizacao;
     @Enumerated(EnumType.STRING)
     private StatusUsuario status;
+    private Long personalId;
 
 
 
@@ -57,14 +60,17 @@ public class Usuario implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if (this.role == RoleEnum.ROLE_ADMIN || this.role == RoleEnum.ROLE_DEV) {
+        if (this.role == null) return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+
+        if (this.role == RoleEnum.ADMINISTRADOR || this.role == RoleEnum.DESENVOLVEDOR) {
             return List.of(
                     new SimpleGrantedAuthority("ROLE_DEV"),
                     new SimpleGrantedAuthority("ROLE_ADMIN"),
-                    new SimpleGrantedAuthority("ROLE_USER"));
+                    new SimpleGrantedAuthority("ROLE_USER"),
+                    new SimpleGrantedAuthority("ROLE_PERSONAL"));
 
         };
-        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+        return List.of(new SimpleGrantedAuthority(this.role.getSpringRole()));
     }
 
     @Override

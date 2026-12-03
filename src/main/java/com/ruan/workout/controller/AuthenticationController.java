@@ -32,11 +32,15 @@ public class AuthenticationController {
         Usuario usuarioAutenticado = (Usuario) auth.getPrincipal();
         String tokenJWT = token.gerarToken(usuarioAutenticado);
 
+        String roleName = usuarioAutenticado.getRole() != null
+                ? usuarioAutenticado.getRole().name() : "USUARIOALUNO";
+
         return ResponseEntity.ok(new TokenDTO(
                 tokenJWT,
                 usuarioAutenticado.getId(),
                 usuarioAutenticado.getUsuario(),
-                usuarioAutenticado.getName()
+                usuarioAutenticado.getName(),
+                roleName
                 ));
     }
 }

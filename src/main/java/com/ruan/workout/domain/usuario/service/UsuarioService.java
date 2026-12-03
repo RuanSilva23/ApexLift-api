@@ -32,6 +32,9 @@ public class UsuarioService {
         usuario.setName(dto.name());
         usuario.setEmail(dto.email());
         usuario.setUsuario(dto.usuario());
+        usuario.setTelefone(dto.telefone());
+        usuario.setDataNascimento(dto.dataNascimento());
+        usuario.setPersonalId(dto.personalId());
 
         // Criptografa a senha
         String senhaCriptografada = passwordEncoder.encode(dto.password());
@@ -44,7 +47,7 @@ public class UsuarioService {
             usuario.setRole(dto.role());
 
         } else {
-            usuario.setRole(RoleEnum.ROLE_USER);
+            usuario.setRole(RoleEnum.USUARIOALUNO);
         }
 
         usuario.setStatus(StatusUsuario.ATIVO);

@@ -1,11 +1,18 @@
 package com.ruan.workout.domain.exercicio.enums;
 
 public enum GrupoMuscular {
-    COSTAS,
     PEITO,
     OMBROS,
+    ABDOMEN,
+    OBLIQUOS,
+    COSTAS,
     BICEPS,
     TRICEPS,
-    ABDOMEN,
-    PERNAS
+    ANTEBRACO,
+    QUADRICEPS,
+    POSTERIORES,
+    ADUTORES,
+    ABDUTORES,
+    GLUTEOS,
+    PANTURRILHA
 }

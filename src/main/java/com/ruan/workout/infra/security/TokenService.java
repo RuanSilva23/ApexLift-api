@@ -25,6 +25,7 @@ public class TokenService {
             String token = JWT.create()
                     .withIssuer("flowgym-api")
                     .withSubject(usuario.getUsuario())
+                    //.withSubject(usuario.getRole().toString())
                     .withExpiresAt(gerarDataExpiracao())
                     .sign(algorithm);
 
