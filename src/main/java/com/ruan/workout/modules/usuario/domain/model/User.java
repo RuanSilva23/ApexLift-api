@@ -1,6 +1,9 @@
 package com.ruan.workout.modules.usuario.domain.model;
 
-import java.time.LocalDateTime;
+import com.ruan.workout.modules.usuario.domain.enums.UserRole;
+import com.ruan.workout.modules.usuario.domain.enums.UserStatus;
+
+import java.time.Instant;
 
 public class User {
     private Long id;
@@ -8,10 +11,11 @@ public class User {
     private String email;
     private String username;
     private String passwordHash;
-    private String role;
-    private LocalDateTime registrationDate;
+    private UserRole role;
+    private UserStatus status;
+    private Instant registrationDate;
 
-    public User(Long id, String name, String email, String username, String passwordHash) {
+    private User(Long id, String name, String email, String username, String passwordHash, UserRole role, Instant registrationDate, UserStatus status) {
         if (id != null && id <= 0) {
             throw new IllegalArgumentException("O ID do usuário deve ser positivo");
         }
@@ -32,16 +36,37 @@ public class User {
             throw new IllegalArgumentException("O password não pode está em branco e nem ser nulo");
         }
 
+        if (role == null) {
+            throw new IllegalArgumentException("A Role do Usuario não pode ser nula");
+        }
+
+        if (registrationDate == null) {
+            throw new IllegalArgumentException("A Data de Cadastro não pode ser nula");
+        }
+
+        if (status == null) {
+            throw new IllegalArgumentException("O Status do Usuario não pode ser nulo");
+        }
+
         this.id = id;
         this.name = name;
         this.email = email;
         this.username = username;
         this.passwordHash = passwordHash;
-        this.registrationDate = LocalDateTime.now();
+        this.role = role;
+        this.registrationDate = registrationDate;
+        this.status = status;
     }
 
-    public User(String name, String email, String username, String password) {
-        this(null, name, email, username, password);
+    public static User create(String name, String email, String username, String passwordHash) {
+        return new User(null, name, email, username, passwordHash, UserRole.USER, Instant.now(), UserStatus.ATIVO);
+    }
+
+    public static User restore(Long id, String name, String email, String username, String passwordHash, UserRole role,Instant registrationDate, UserStatus status) {
+        if (id == null) {
+            throw new IllegalArgumentException("O ID do usuário não deve ser nulo");
+        }
+        return new User(id, name, email, username, passwordHash, role, registrationDate, status);
     }
 
     public Long getId() {
@@ -60,7 +85,15 @@ public class User {
         return username;
     }
 
-    public LocalDateTime getRegistrationDate() {
+    public UserRole getRole() {
+        return role;
+    }
+
+    public UserStatus getStatus() {
+        return status;
+    }
+
+    public Instant getRegistrationDate() {
         return registrationDate;
     }
 }
