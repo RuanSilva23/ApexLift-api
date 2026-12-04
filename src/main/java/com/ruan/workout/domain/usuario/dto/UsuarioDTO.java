@@ -8,5 +8,8 @@ public record UsuarioDTO(@NonNull String name,
                          @NonNull @Email String email,
                          @NonNull String usuario,
                          @NonNull String password,
-                         RoleEnum role) {
+                         String telefone,
+                         String dataNascimento,
+                         RoleEnum role,
+                         Long personalId) {
 }
