@@ -1,4 +1,4 @@
-# 🏋️‍♂️ FlowGym
+# 🏋️‍♂️ ApexLift
 
 > API REST para monitoramento de treinos, controle de cargas e evolução física.
 
