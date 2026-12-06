@@ -1,13 +1,18 @@
 package com.ruan.workout.domain.usuario.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class TokenDTO{
     private String token;
+    private Long id;
+    private String usuario;
+    private String name;
 
-    public TokenDTO(String token) {
-    }
 }

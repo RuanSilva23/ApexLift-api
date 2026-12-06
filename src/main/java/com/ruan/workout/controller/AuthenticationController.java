@@ -2,6 +2,7 @@ package com.ruan.workout.controller;
 
 import com.ruan.workout.domain.usuario.Usuario;
 import com.ruan.workout.domain.usuario.dto.LoginDTO;
+import com.ruan.workout.domain.usuario.dto.TokenDTO;
 import com.ruan.workout.infra.security.TokenService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -24,11 +25,18 @@ public class AuthenticationController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody @Valid LoginDTO dto) {
+    public ResponseEntity<TokenDTO> login(@RequestBody @Valid LoginDTO dto) {
         var dadosLogin = new UsernamePasswordAuthenticationToken(dto.usuario(), dto.password());
         var auth = authenticationManager.authenticate(dadosLogin);
-        String tokenJWT = token.gerarToken((Usuario) auth.getPrincipal());
 
-        return ResponseEntity.ok(tokenJWT);
+        Usuario usuarioAutenticado = (Usuario) auth.getPrincipal();
+        String tokenJWT = token.gerarToken(usuarioAutenticado);
+
+        return ResponseEntity.ok(new TokenDTO(
+                tokenJWT,
+                usuarioAutenticado.getId(),
+                usuarioAutenticado.getUsuario(),
+                usuarioAutenticado.getName()
+                ));
     }
 }

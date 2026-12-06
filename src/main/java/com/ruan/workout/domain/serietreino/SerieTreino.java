@@ -26,6 +26,11 @@ public class SerieTreino {
     @Column(precision = 5, scale = 2)
     private BigDecimal carga;
     private Integer repeticoes;
+    @Column(columnDefinition = "boolean default false", nullable = false)
+    private Boolean aquecimento = false;
+    @Column(name = "grupo_bi_set")
+    private Integer grupoBiSet;
+
     private LocalDateTime dataHoraExecucao;
 
     public SerieTreino() {}

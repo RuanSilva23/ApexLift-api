@@ -37,12 +37,11 @@ public class SecurityConfig {
                 .csrf(crfs -> crfs.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(req -> {
-                    req.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll();
-                    req.requestMatchers(HttpMethod.POST, "/usuarios/cadastrar").permitAll();
-                    req.requestMatchers("/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
+                    req.requestMatchers("/api/auth/**").permitAll();
+                    req.requestMatchers("/api/usuario/cadastrar").permitAll();
+                    req.requestMatchers("/exercicios/**", "/api/fichas/**", "/api/usuario/historicopeso").authenticated();
 
-                    req.requestMatchers(HttpMethod.POST, "/api/treinos/**").hasAnyRole("PROFESSOR", "ADMIN", "DEV");
-
+                    // Módulos restritos
                     req.requestMatchers("/api/financeiro/**").hasAnyRole("ADMIN", "DEV");
 
                     req.anyRequest().authenticated();

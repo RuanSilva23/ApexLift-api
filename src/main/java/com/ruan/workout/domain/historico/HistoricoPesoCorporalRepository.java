@@ -8,5 +8,5 @@ import java.util.Optional;
 public interface HistoricoPesoCorporalRepository extends JpaRepository<HistoricoPesoCorporal, Long> {
     List<HistoricoPesoCorporal> findByUsuarioIdOrderByDataRegistroAsc(Long idUsuario);
 
-    Optional<HistoricoPesoCorporal> findFirstByUsuarioIdOrderByDataRegistroAsc(Long idUsuario);
+    Optional<HistoricoPesoCorporal> findFirstByUsuarioIdOrderByDataRegistroDesc(Long idUsuario);
 }
