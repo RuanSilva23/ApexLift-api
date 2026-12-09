@@ -9,5 +9,7 @@ public record SerieTreinoResponseDTO(Long id,
                                      String nomeExercicio,
                                      BigDecimal carga,
                                      Integer repeticoes,
+                                     Boolean aquecimento,
+                                     Integer grupoBiSet,
                                      LocalDateTime dataHoraExecucao) {
 }
